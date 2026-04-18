@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Profesional | Salud y Bienestar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. VARIABLES DE DISEÑO (Nueva Paleta) --- */
+        :root {
+            --primary: #2E8B6E;       /* Verde principal */
+            --primary-light: #A8D5BA; /* Verde claro */
+            --bg-light: #F5F5F5;      /* Gris claro para fondos */
+            --text-dark: #2C2C2C;     /* Texto oscuro */
+            --white: #FFFFFF;         /* Blanco */
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET Y ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Aplicando Poppins */
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        ul { list-style: none; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0; /* Un poco más de aire (espacio en blanco) */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 32px;
+            border-radius: 30px; /* Botones más redondeados y modernos */
+            display: inline-block;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--text-dark); /* Contraste elegante al hover */
+            transform: translateY(-2px);
+        }
+
+        /* --- NAVEGACIÓN --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px); /* Efecto vidrio esmerilado moderno */
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- 2. HERO SECTION (Rediseñada) --- */
+        .hero {
+            min-height: 100vh;
+            /* Fondo degradado suave verde claro a blanco */
+            background: linear-gradient(135deg, var(--white) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px; /* Compensa la navbar fija */
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+        }
+
+        .hero-profile-img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%; /* Borde circular */
+            border: 5px solid var(--white);
+            box-shadow: 0 15px 35px rgba(46, 139, 110, 0.2); /* Sombra tonalizada */
+            margin-bottom: 30px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary); /* Destaca una parte del título */
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 35px;
+            max-width: 600px;
+        }
+
+        /* --- SOBRE MÍ --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- 3. SERVICIOS (Cards mejoradas) --- */
+        .services-section {
+            background-color: var(--bg-light); /* Fondo gris claro */
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 15px; /* Bordes redondeados */
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent; /* Preparando para el hover */
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px); /* Efecto hover suave hacia arriba */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-bottom: 4px solid var(--primary); /* Detalle de color al pasar el mouse */
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+            background: var(--primary-light);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%; /* Círculo de fondo para el ícono */
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            font-weight: 300;
+            color: #555;
+        }
+
+        /* --- EXPERIENCIA --- */
+        .timeline {
+            border-left: 3px solid var(--primary-light);
+            margin: 0 auto;
+            max-width: 800px;
+            padding-left: 40px;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -49px; /* Ajustado al nuevo grosor y padding */
+            top: 0;
+            width: 15px;
+            height: 15px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--white); /* Efecto de anillo */
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .timeline-item h4 {
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .timeline-item span {
+            display: inline-block;
+            background: var(--bg-light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        /* --- CONTACTO --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* --- 4. FOOTER Y REDES SOCIALES --- */
+        .footer {
+            background-color: var(--text-dark); /* Footer elegante y oscuro */
+            color: var(--white);
+            text-align: center;
+            padding: 60px 0 30px;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.1); /* Efecto pop */
+            color: var(--white);
+        }
+
+        /* Colores específicos de marcas */
+        .btn-whatsapp { background-color: #25D366; }
+        .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .btn-facebook { background-color: #1877F2; }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: #aaa;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } 
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-profile-img { width: 180px; height: 180px; }
+            .section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">TuNombre.</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=300&h=300" alt="Foto de perfil profesional" class="hero-profile-img">
+                
+                <h1>Acompañamiento en <span>Salud y Bienestar</span></h1>
+                <p>Brindando apoyo terapéutico enfocado en la calidad de vida, con empatía y calidez humana.</p>
+                <a href="#contacto" class="btn">Agendar una consulta</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="section">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="about-grid">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800" alt="Profesional de la salud trabajando" class="about-img">
+                <div class="about-text">
+                    <h3>Hola, soy [Nombre Apellido]</h3>
+                    <p>Soy profesional con formación integral en el cuidado y acompañamiento de pacientes. Mi enfoque se basa en la escucha activa, la empatía y la dedicación constante para mejorar el día a día de quienes acompaño.</p>
+                    <br>
+                    <p>Cuento con experiencia trabajando tanto en instituciones médicas como en domicilios, adaptando mis conocimientos a las necesidades específicas de cada persona y su familia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="section services-section">
+        <div class="container">
+            <h2 class="section-title">Mis Servicios</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <h3>Acompañamiento</h3>
+                    <p>Asistencia integral en tareas diarias, rutinas de cuidado y soporte emocional para el paciente y su entorno.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-notes-medical"></i>
+                    </div>
+                    <h3>Cuidados Pos-operatorios</h3>
+                    <p>Seguimiento detallado, administración de la medicación y cuidados específicos según indicaciones médicas.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+                    <h3>Rehabilitación Física</h3>
+                    <p>Apoyo en la realización de ejercicios guiados y motivación constante en procesos de recuperación psicomotriz.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencia" class="section">
+        <div class="container">
+            <h2 class="section-title">Trayectoria</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Acompañante Terapéutico Especializado</h4>
+                    <span>2020 - Presente | Institución Médica Central</span>
+                    <p>Coordinación de cuidados en área de geriatría y cuidados paliativos. Trabajo interdisciplinario con médicos y psicólogos.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Asistente de Cuidados Domiciliarios</h4>
+                    <span>2017 - 2020 | Clínica del Bienestar</span>
+                    <p>Atención personalizada a pacientes crónicos en sus domicilios. Fomento de la autonomía y estimulación cognitiva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section" style="background-color: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Hablemos</h2>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito!');">
+                <input type="text" placeholder="Tu nombre completo" required>
+                <input type="email" placeholder="Tu correo electrónico" required>
+                <textarea rows="4" placeholder="¿Cómo puedo ayudarte?" required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-buttons">
+                <a href="https://wa.me/1234567890" target="_blank" class="social-btn btn-whatsapp" title="Escribime por WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://instagram.com/tu_usuario" target="_blank" class="social-btn btn-instagram" title="Seguime en Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/tu_pagina" target="_blank" class="social-btn btn-facebook" title="Visitá mi Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <p>Conectate conmigo en redes o enviame un mensaje directo. Estoy aquí para ayudarte.</p>
+            <div class="footer-text">
+                &copy; 2026 [Tu Nombre]. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
